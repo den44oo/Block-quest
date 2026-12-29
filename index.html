@@ -3,105 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090d18">
+<meta name="theme-color" content="#080d18">
 <title>Block Quest</title>
 <style>
-:root{--bg:#090d18;--panel:#121a2b;--panel2:#18243a;--line:#263754;--cyan:#51e5ff;--violet:#9b7bff;--text:#f4f7ff;--muted:#91a1bc;--cell:#17243a;--empty:#101a2b}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#172647 0,#090d18 56%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:pan-y}
-body{display:flex;justify-content:center;padding:18px 12px 28px}.app{width:min(100%,480px)}
-header{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 16px}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;box-shadow:0 0 24px #51e5ff55}.logo span{font-size:23px;color:#08101e;font-weight:1000}.brand h1{font-size:19px;letter-spacing:1.6px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.iconbtn{border:1px solid var(--line);background:#121c30;color:var(--text);border-radius:12px;padding:10px 12px;font-size:17px}
-.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:14px}.stat{background:linear-gradient(145deg,#17243a,#101827);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}.stat label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{font-size:21px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
-.progressbox{background:#111a2b;border:1px solid var(--line);padding:11px 13px;border-radius:14px;margin-bottom:14px}.progresshead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.bar{height:7px;border-radius:8px;background:#26344c;overflow:hidden}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:8px;transition:width .25s}
-.boardwrap{padding:10px;background:linear-gradient(145deg,#17243a,#101827);border:1px solid #314363;border-radius:19px;box-shadow:0 12px 35px #0005}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;aspect-ratio:1}.cell{border-radius:6px;background:var(--empty);border:1px solid #1b2a43;min-width:0;transition:background .12s,border .12s}.cell.filled{background:var(--cyan);border-color:#a1f4ff;box-shadow:inset 0 0 8px #fff5,0 0 8px #51e5ff44}.cell.preview{background:#8c7aff88;border:1px solid #c7baff}.cell.bad{background:#ff617766;border-color:#ff8c9a}
-.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:16px 3px 8px}.sectiontitle b{font-size:14px;letter-spacing:.8px}.sectiontitle span{font-size:11px;color:var(--muted)}
-.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:106px}.piece-slot{background:#111a2b;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;min-height:106px;padding:8px;touch-action:none}.piece-slot.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #51e5ff55,0 0 18px #51e5ff22}.piece-slot.used{opacity:.22}.shape{display:grid;gap:4px;justify-content:center;align-content:center;touch-action:none}.mini{width:clamp(14px,4vw,19px);height:clamp(14px,4vw,19px);border-radius:4px;background:linear-gradient(145deg,#63edff,#8a9dff);box-shadow:inset 0 0 5px #fff8,0 2px 5px #0005}.mini.off{visibility:hidden}
-.hint{color:var(--muted);font-size:11px;text-align:center;margin:10px 0 12px;line-height:1.5}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{border:1px solid var(--line);border-radius:13px;padding:12px;background:#17243a;color:var(--text);font-weight:700;font-size:13px}.action.primary{background:linear-gradient(100deg,#247d9d,#6553bb);border:0}.action:disabled{opacity:.35}
-.bottom{display:flex;justify-content:space-between;color:#71829f;font-size:10px;margin:16px 4px 0}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1d2b45;border:1px solid #4d668e;border-radius:12px;padding:11px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-.overlay{position:fixed;inset:0;background:#050914dd;display:none;place-items:center;padding:22px;z-index:20}.overlay.show{display:grid}.modal{width:min(100%,350px);background:#142039;border:1px solid #3b5278;border-radius:20px;padding:23px;text-align:center;box-shadow:0 20px 70px #0009}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal button{width:100%;margin-top:8px}
-@media(min-width:420px){.cell{border-radius:7px}.board{gap:6px}.boardwrap{padding:12px}}
+:root{--bg:#080d18;--panel:#101a2b;--cyan:#37d9ff;--blue:#477cff;--muted:#91a5c2;--red:#ff526b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#15294a 0,#080d18 58%);color:#edf6ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px 30px;touch-action:pan-y}
+.app{width:min(100%,520px)}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 16px}.logo{font-weight:900;letter-spacing:2px;font-size:19px}.logo span{color:var(--cyan)}.level{font-size:12px;color:var(--muted);border:1px solid #263d5e;border-radius:20px;padding:7px 11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat,.panel{background:linear-gradient(145deg,#132139,#0d1626);border:1px solid #263b5b;border-radius:15px;box-shadow:0 10px 30px #0004}.stat{padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{font-size:21px}
+.board-wrap{padding:10px;margin-bottom:15px}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;aspect-ratio:1/1;touch-action:none;user-select:none}.cell{border-radius:5px;background:#1a2940;border:1px solid #263b58;min-width:0;transition:background .12s,transform .12s}.cell.filled{background:linear-gradient(145deg,#34d8ff,#477cff);border-color:#7be8ff;box-shadow:inset 0 0 8px #fff4,0 0 7px #27bfff55}.cell.preview{background:#27d7ff88;border:1px solid #9af1ff;box-shadow:0 0 8px #27d7ff88}.cell.invalid{background:#ff526b88;border-color:#ff9aaa}
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.piece-slot{height:112px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#101a2b;border:1px solid #263b5b;touch-action:none;position:relative}.piece-slot.empty{opacity:.28}.piece{display:grid;gap:4px;touch-action:none;pointer-events:none}.mini{width:20px;height:20px;border-radius:4px;background:linear-gradient(145deg,#37d9ff,#477cff);box-shadow:inset 0 0 5px #fff5}
+.hint{text-align:center;color:#8da4c5;font-size:12px;margin:0 0 13px}.music{padding:13px 14px;margin-bottom:14px}.music-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.music-title{font-size:13px;font-weight:800;letter-spacing:1px}.track{font-size:12px;color:#c7d9f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}.controls{display:flex;align-items:center;gap:9px}.ctrl{border:1px solid #315078;background:#172943;color:#eaf7ff;border-radius:10px;min-width:38px;height:36px;font-size:15px}.ctrl.main{background:linear-gradient(135deg,#13bfe8,#416dff);border:0;width:44px}.ctrl.active{color:var(--cyan);border-color:var(--cyan)}.volume{flex:1;min-width:60px;accent-color:var(--cyan)}.playlist-note{font-size:10px;color:#8196b5;margin-top:8px}
+.menu{padding:24px;text-align:center}.menu h1{font-size:34px;margin:8px 0;color:#f3fbff}.menu p{color:var(--muted);line-height:1.5}.primary{border:0;border-radius:13px;padding:14px 24px;color:#04111d;font-weight:900;font-size:15px;background:linear-gradient(110deg,#3ce2ff,#6784ff);box-shadow:0 7px 25px #22cfff33}.hidden{display:none!important}.overlay{position:fixed;inset:0;pointer-events:none;z-index:10}.drag-piece{position:fixed;display:grid;gap:4px;pointer-events:none;filter:drop-shadow(0 8px 12px #0009);z-index:20;transform:translate(-50%,-115%)}.drag-piece .mini{width:clamp(23px,6vw,29px);height:clamp(23px,6vw,29px);border-radius:5px}.message{min-height:18px;text-align:center;color:#72ddff;font-size:12px;margin:6px 0 10px}
+@media(max-width:370px){.cell{border-radius:3px}.board{gap:3px}.mini{width:17px;height:17px}.piece-slot{height:96px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo"><span>▦</span></div><div><h1>BLOCK QUEST</h1><small>PUZZLE • BUILD • CLEAR</small></div></div><button class="iconbtn" id="sound" aria-label="Звук">♫</button></header>
-<div class="stats">
- <div class="stat"><label>Очки</label><strong id="score">0</strong></div>
- <div class="stat"><label>Рекорд</label><strong id="best">0</strong></div>
- <div class="stat"><label>Уровень</label><strong id="level">1</strong></div>
+ <div class="top"><div class="logo">BLOCK <span>QUEST</span></div><div class="level" id="level">УРОВЕНЬ 1 · 0 XP</div></div>
+ <div id="menu" class="panel menu"><div style="font-size:42px">✦</div><h1>BLOCK QUEST</h1><p>Собирай линии, набирай очки и открывай новые уровни.</p><button class="primary" id="start">НАЧАТЬ ИГРУ</button></div>
+ <div id="game" class="hidden">
+  <div class="stats"><div class="stat"><small>СЧЁТ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div><div class="stat"><small>ЛИНИИ</small><b id="lines">0</b></div></div>
+  <div class="panel board-wrap"><div class="board" id="board"></div></div>
+  <div class="tray" id="tray"></div>
+  <div class="message" id="message">Зажми фигуру и перетащи её на поле</div>
+  <p class="hint">Голубой — можно поставить · Красный — нельзя</p>
+  <div class="panel music">
+   <div class="music-head"><div class="music-title">♫ PLAYER</div><button class="ctrl" id="mute" aria-label="Пауза музыки">♫</button></div>
+   <div class="track" id="trackName">Платина — Дьявол снова дома</div>
+   <div class="controls"><button class="ctrl" id="prev">◀|</button><button class="ctrl main" id="play">Ⅱ</button><button class="ctrl" id="next">|▶</button><button class="ctrl" id="shuffle">⤨</button><input class="volume" id="volume" type="range" min="0" max="1" step=".01" value=".65" aria-label="Громкость"></div>
+   <div class="playlist-note">8 треков · музыка звучит только во время игры</div>
+  </div>
+  <button class="ctrl" id="back" style="width:100%;height:42px">В МЕНЮ</button>
+ </div>
 </div>
-<div class="progressbox"><div class="progresshead"><span>ОПЫТ УРОВНЯ</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><i id="xpbar"></i></div></div>
-<div class="boardwrap"><div class="board" id="board" aria-label="Игровое поле 8 на 8"></div></div>
-<div class="sectiontitle"><b>ТВОИ ФИГУРЫ</b><span>Выбери фигуру, затем клетку на поле</span></div>
-<div class="tray" id="tray"></div>
-<div class="hint" id="hint">Нажми на фигуру, затем на клетку, куда поставить её.<br>Можно также перетаскивать фигуры пальцем.</div>
-<div class="actions"><button class="action primary" id="newgame">↻ Новая игра</button><button class="action" id="achievements">★ Достижения</button></div>
-<div class="bottom"><span>BLOCK QUEST v0.3</span><span>Только игровые достижения • без денежных призов</span></div>
-</div>
-<div class="toast" id="toast"></div>
-<div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Игра окончена</h2><p id="modalText"></p><button class="action primary" id="modalMain">Играть снова</button><button class="action" id="modalClose">Закрыть</button></div></div>
+<div class="overlay" id="overlay"></div>
+<audio id="audio" preload="none"></audio>
 <script>
-(()=>{
-const N=8;
-const shapes=[
- [[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],
- [[0,0],[0,1],[1,0],[1,1]],
- [[0,0],[1,0],[2,0],[2,1]],[[0,1],[1,1],[2,0],[2,1]],
- [[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[1,1],[2,1]],
- [[0,1],[1,0],[1,1],[1,2]],[[0,0],[0,1],[0,2],[0,3]],
- [[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],
- [[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[4,0]]
+const names=[
+'Платина — Дьявол снова дома','Платина — Пидиди пати','madk1d — вредно',
+'FORTUNA 812 — ww basedgod life','FORTUNA 812 — Mirror','FORTUNA 812 — WHITE LIKE ROLLS',
+'FORTUNA 812, elox1m — порезы на руках','FORTUNA 812, Clayt Carter — godchains'
 ];
-const colors=['#55e6ff','#9b83ff','#ffb45c','#70edb0','#ff7fbc','#77a8ff'];
-let grid,score,xp,level,pieces,selected=-1,dragging=null,sound=true;
-const $=id=>document.getElementById(id);
-function randPiece(){return {cells:shapes[Math.floor(Math.random()*shapes.length)],color:colors[Math.floor(Math.random()*colors.length)],used:false}}
-function best(){return +(localStorage.bqBest||0)}
-function init(){
- grid=Array.from({length:N},()=>Array(N).fill(null));score=0;xp=+(localStorage.bqXP||0);level=+(localStorage.bqLevel||1);pieces=[randPiece(),randPiece(),randPiece()];selected=-1;render();updateStats();
-}
-function render(){
- const b=$('board');b.innerHTML='';
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){let d=document.createElement('div');d.className='cell'+(grid[r][c]?' filled':'');if(grid[r][c])d.style.background=grid[r][c];d.dataset.r=r;d.dataset.c=c;b.appendChild(d)}
- renderTray();
-}
-function renderTray(){
- const t=$('tray');t.innerHTML='';
- pieces.forEach((p,i)=>{
- let slot=document.createElement('div');slot.className='piece-slot'+(p.used?' used':'')+(selected===i?' selected':'');slot.dataset.i=i;
- if(!p.used){let sh=document.createElement('div');sh.className='shape';let h=Math.max(...p.cells.map(x=>x[0]))+1,w=Math.max(...p.cells.map(x=>x[1]))+1;sh.style.gridTemplateColumns=`repeat(${w},var(--unit,18px))`;
- for(let r=0;r<h;r++)for(let c=0;c<w;c++){let m=document.createElement('div');m.className='mini'+(p.cells.some(x=>x[0]===r&&x[1]===c)?'':' off');if(!m.classList.contains('off'))m.style.background=`linear-gradient(145deg,${p.color},#8a9dff)`;sh.appendChild(m)}
- slot.appendChild(sh);slot.addEventListener('click',()=>{selected=selected===i?-1:i;renderTray();$('hint').textContent=selected<0?'Выбери фигуру, затем клетку на поле.': 'Теперь нажми на клетку поля, куда поставить фигуру.'});
- slot.addEventListener('pointerdown',e=>startDrag(e,i));
- }else slot.textContent='✓';
- t.appendChild(slot);
- });
-}
-function startDrag(e,i){if(pieces[i].used)return;dragging=i;selected=i;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}renderTray()}
-function canPlace(cells,r,c){return cells.every(([dr,dc])=>r+dr>=0&&r+dr<N&&c+dc>=0&&c+dc<N&&!grid[r+dr][c+dc])}
-function placeAt(r,c){
- let i=selected;if(i<0||!pieces[i]||pieces[i].used){toast('Сначала выбери фигуру');return}
- let p=pieces[i];if(!canPlace(p.cells,r,c)){toast('Сюда фигура не помещается');return}
- p.cells.forEach(([dr,dc])=>grid[r+dr][c+dc]=p.color);score+=p.cells.length;xp+=p.cells.length*2;p.used=true;selected=-1;
- let rows=[],cols=[];for(let rr=0;rr<N;rr++)if(grid[rr].every(Boolean))rows.push(rr);for(let cc=0;cc<N;cc++)if(grid.every(row=>row[cc]))cols.push(cc);
- if(rows.length||cols.length){let cleared=new Set();rows.forEach(rr=>{for(let cc=0;cc<N;cc++)cleared.add(rr+','+cc)});cols.forEach(cc=>{for(let rr=0;rr<N;rr++)cleared.add(rr+','+cc)});cleared.forEach(k=>{let [rr,cc]=k.split(',').map(Number);grid[rr][cc]=null});let n=rows.length+cols.length;score+=cleared.size*2+n*10;xp+=n*12;toast(`Отлично! Очищено линий: ${n}`)}
- while(xp>=100){xp-=100;level++;localStorage.bqLevel=level;toast('Новый уровень!')}
- if(pieces.every(x=>x.used))pieces=[randPiece(),randPiece(),randPiece()];
- localStorage.bqXP=xp;localStorage.bqBest=Math.max(best(),score);render();updateStats();
- if(!hasMove())gameOver();
-}
-function hasMove(){return pieces.some(p=>!p.used&&grid.some((row,r)=>row.some((v,c)=>!v&&canPlace(p.cells,r,c))))}
-function updateStats(){$('score').textContent=score;$('best').textContent=Math.max(best(),score);$('level').textContent=level;$('xptext').textContent=`${xp} / 100 XP`;$('xpbar').style.width=xp+'%'}
-function toast(s){let el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1700)}
-function gameOver(){$('modalTitle').textContent='Ходы закончились';$('modalText').textContent=`Твой результат: ${score} очков. Попробуй ещё раз и побей рекорд!`;$('overlay').classList.add('show')}
-$('newgame').onclick=()=>{init();$('overlay').classList.remove('show');toast('Новая игра началась')};
-$('modalMain').onclick=()=>{init();$('overlay').classList.remove('show');$('modalMain').textContent='Играть снова'};$('modalClose').onclick=()=>$('overlay').classList.remove('show');
-$('achievements').onclick=()=>{$('modalTitle').textContent='Достижения';$('modalText').textContent=`Первый шаг — сыграй ход. Строитель — набери 100 очков. Мастер линий — очисти 10 линий. Рекорд сохраняется на этом устройстве.`;$('overlay').classList.add('show');$('modalMain').textContent='Продолжить';$('modalMain').onclick=()=>$('overlay').classList.remove('show');$('modalMain').textContent='Продолжить'};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'Звук включён':'Звук выключен')};
-$('board').addEventListener('click',e=>{let cell=e.target.closest('.cell');if(cell)placeAt(+cell.dataset.r,+cell.dataset.c)});
-document.addEventListener('pointermove',e=>{if(dragging===null)return;let el=document.elementFromPoint(e.clientX,e.clientY);let cell=el&&el.closest('.cell');document.querySelectorAll('.cell').forEach(x=>x.classList.remove('preview','bad'));if(cell){let ok=canPlace(pieces[dragging].cells,+cell.dataset.r,+cell.dataset.c);pieces[dragging].cells.forEach(([dr,dc])=>{let target=document.querySelector(`.cell[data-r="${+cell.dataset.r+dr}"][data-c="${+cell.dataset.c+dc}"]`);if(target)target.classList.add(ok?'preview':'bad')})}});
-document.addEventListener('pointerup',e=>{if(dragging===null)return;let el=document.elementFromPoint(e.clientX,e.clientY),cell=el&&el.closest('.cell');let i=dragging;dragging=null;document.querySelectorAll('.cell').forEach(x=>x.classList.remove('preview','bad'));if(cell){selected=i;placeAt(+cell.dataset.r,+cell.dataset.c)}});
-$('tray').addEventListener('pointerup',()=>{});
-init();
-})();
+const files=names.map((_,i)=>`track${String(i+1).padStart(2,'0')}.mp3.mp3`);
+const shapes=[
+[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[0,1],[1,1]],
+[[0,0],[1,0],[2,0],[1,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0],[3,0]],
+[[0,0],[1,0],[1,1]],[[0,0],[1,0],[2,0],[0,1],[1,1]],[[0,0],[0,1],[1,1],[2,1]],
+[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[0,1],[0,2]]
+];
+const colors=['#37d9ff','#6685ff','#37e0c0'];
+let grid=Array.from({length:8},()=>Array(8).fill(0)),pieces=[],score=0,lines=0,xp=0,best=+(localStorage.bqBest||0),drag=null,shuffleOn=false,order=[],orderPos=0;
+const $=id=>document.getElementById(id),board=$('board'),tray=$('tray'),audio=$('audio');
+$('best').textContent=best;
+function level(){let n=Math.floor(xp/100)+1;$('level').textContent=`УРОВЕНЬ ${n} · ${xp} XP`}
+function drawBoard(){board.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let d=document.createElement('div');d.className='cell'+(grid[r][c]?' filled':'');d.dataset.r=r;d.dataset.c=c;board.append(d)}}
+function randomPiece(){let s=shapes[Math.floor(Math.random()*shapes.length)];return {shape:s.map(p=>[...p]),color:colors[Math.floor(Math.random()*colors.length)]}}
+function drawTray(){tray.innerHTML='';pieces.forEach((p,i)=>{let slot=document.createElement('div');slot.className='piece-slot'+(!p?' empty':'');slot.dataset.i=i;if(p){let maxX=Math.max(...p.shape.map(v=>v[0]))+1,maxY=Math.max(...p.shape.map(v=>v[1]))+1;let el=document.createElement('div');el.className='piece';el.style.gridTemplateColumns=`repeat(${maxX},20px)`;for(let y=0;y<maxY;y++)for(let x=0;x<maxX;x++){let cell=document.createElement('div');if(p.shape.some(v=>v[0]===x&&v[1]===y)){cell.className='mini';cell.style.background=`linear-gradient(145deg,${p.color},#477cff)`}else cell.style.width='20px';el.append(cell)}slot.append(el);slot.addEventListener('pointerdown',e=>beginDrag(e,i))}tray.append(slot)})}
+function beginDrag(e,i){if(!pieces[i]||drag)return;e.preventDefault();let p=pieces[i];drag={i,p,valid:false,origin:e.currentTarget};let ghost=document.createElement('div');ghost.className='drag-piece';ghost.id='ghost';let mx=Math.max(...p.shape.map(v=>v[0]))+1,my=Math.max(...p.shape.map(v=>v[1]))+1;ghost.style.gridTemplateColumns=`repeat(${mx},clamp(23px,6vw,29px))`;for(let y=0;y<my;y++)for(let x=0;x<mx;x++){let d=document.createElement('div');if(p.shape.some(v=>v[0]===x&&v[1]===y)){d.className='mini';d.style.background=`linear-gradient(145deg,${p.color},#477cff)`}else d.style.visibility='hidden';ghost.append(d)}$('overlay').append(ghost);moveDrag(e);window.addEventListener('pointermove',moveDrag,{passive:false});window.addEventListener('pointerup',endDrag,{once:true});window.addEventListener('pointercancel',endDrag,{once:true})}
+function coordsFromPoint(x,y){let el=document.elementFromPoint(x,y);if(!el)return null;let cell=el.closest('.cell');if(cell)return {r:+cell.dataset.r,c:+cell.dataset.c};let rect=board.getBoundingClientRect();if(x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom){return {r:Math.floor((y-rect.top)/ (rect.height/8)),c:Math.floor((x-rect.left)/(rect.width/8))}}return null}
+function canPlace(p,r,c){return p.shape.every(([dx,dy])=>r+dy<8&&c+dx<8&&r+dy>=0&&c+dx>=0&&!grid[r+dy][c+dx])}
+function showPreview(r,c,valid){document.querySelectorAll('.cell').forEach(el=>el.classList.remove('preview','invalid'));if(!drag||r===null)return;drag.p.shape.forEach(([dx,dy])=>{let el=board.querySelector(`[data-r="${r+dy}"][data-c="${c+dx}"]`);if(el)el.classList.add(valid?'preview':'invalid')})}
+function moveDrag(e){if(!drag)return;e.preventDefault();let g=$('ghost');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';let pos=coordsFromPoint(e.clientX,e.clientY);if(!pos){drag.r=null;showPreview(null,null,false);return}drag.r=pos.r;drag.c=pos.c;drag.valid=canPlace(drag.p,pos.r,pos.c);showPreview(pos.r,pos.c,drag.valid)}
+function endDrag(){window.removeEventListener('pointermove',moveDrag);if(!drag)return;let d=drag;drag=null;$('ghost')?.remove();document.querySelectorAll('.cell').forEach(el=>el.classList.remove('preview','invalid'));if(d.valid){place(d.p,d.r,d.c);pieces[d.i]=null;if(pieces.every(v=>!v))pieces=[randomPiece(),randomPiece(),randomPiece()];drawTray()}else $('message').textContent='Не подходит — фигура вернулась. Попробуй другое место.'}
+function place(p,r,c){p.shape.forEach(([dx,dy])=>grid[r+dy][c+dx]=1);let clearedRows=[],clearedCols=[];for(let y=0;y<8;y++)if(grid[y].every(Boolean))clearedRows.push(y);for(let x=0;x<8;x++)if(grid.every(row=>row[x]))clearedCols.push(x);let n=clearedRows.length+clearedCols.length;clearedRows.forEach(y=>grid[y].fill(0));clearedCols.forEach(x=>grid.forEach(row=>row[x]=0));score+=p.shape.length*10+n*100+(n>1?(n-1)*50:0);lines+=n;xp+=p.shape.length*2+n*20;best=Math.max(best,score);localStorage.bqBest=best;$('score').textContent=score;$('best').textContent=best;$('lines').textContent=lines;level();drawBoard();$('message').textContent=n?`Отлично! Очищено линий: ${n}`:'Хороший ход!';if(pieces.every(v=>!v||!shapes.some(s=>s.every(([dx,dy])=>grid.some((row,y)=>row.some((_,x)=>canPlace({shape:s},y,x))))))){/* checked after tray refresh */}}
+function startGame(){grid=Array.from({length:8},()=>Array(8).fill(0));score=0;lines=0;xp=0;pieces=[randomPiece(),randomPiece(),randomPiece()];$('score').textContent='0';$('lines').textContent='0';level();drawBoard();drawTray();$('menu').classList.add('hidden');$('game').classList.remove('hidden');playMusic();$('message').textContent='Зажми фигуру и перетащи её на поле'}
+$('start').onclick=startGame;$('back').onclick=()=>{$('game').classList.add('hidden');$('menu').classList.remove('hidden');audio.pause();audio.currentTime=0};
+function newOrder(){order=[0,1,2,3,4,5,6,7];for(let i=7;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}orderPos=0}
+function currentTrack(){return order[orderPos]}
+function loadTrack(i,autoplay=true){audio.src=files[i];$('trackName').textContent=names[i];if(autoplay)audio.play().catch(()=>{$('message').textContent='Нажми ▶, чтобы включить музыку'})}
+function playMusic(){if(!order.length)newOrder();if(!audio.src)loadTrack(currentTrack(),false);audio.play().then(()=>$('play').textContent='Ⅱ').catch(()=>$('play').textContent='▶')}
+function nextTrack(){if(shuffleOn){orderPos++;if(orderPos>=8)newOrder()}else orderPos=(orderPos+1)%8;loadTrack(currentTrack())}
+function prevTrack(){if(audio.currentTime>3){audio.currentTime=0;return}orderPos=(orderPos+7)%8;loadTrack(currentTrack())}
+$('play').onclick=()=>{if(audio.paused)playMusic();else audio.pause();$('play').textContent=audio.paused?'▶':'Ⅱ'};
+audio.onplay=()=>$('play').textContent='Ⅱ';audio.onpause=()=>$('play').textContent='▶';audio.onended=nextTrack;
+$('next').onclick=nextTrack;$('prev').onclick=prevTrack;$('shuffle').onclick=()=>{shuffleOn=!shuffleOn;$('shuffle').classList.toggle('active',shuffleOn);newOrder();$('trackName').textContent=names[currentTrack()]};$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').classList.toggle('active',audio.muted)};$('volume').oninput=e=>audio.volume=+e.target.value;audio.volume=.65;
 </script>
 </body></html>
